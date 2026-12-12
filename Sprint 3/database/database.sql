@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS orders (
     address TEXT NOT NULL,
     items LONGTEXT NOT NULL,
     total DECIMAL(15,2) NOT NULL,
+    payment_method ENUM('transfer','qris','ewallet','cod') NOT NULL DEFAULT 'transfer',
     status ENUM(
         'Baru',
         'Diproses',
