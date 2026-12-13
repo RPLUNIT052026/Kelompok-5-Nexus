@@ -25,7 +25,7 @@
 
 <img src="nexus-time/assets/roster.svg" alt="Unit Roster" width="100%">
 
-<sub>Mata Kuliah: Rekayasa Perangkat Lunak · Dosen: [Nama Dosen] · Kelas: [Kelas / Prodi]</sub>
+<sub>Mata Kuliah: Rekayasa Perangkat Lunak · Dosen: [Cut Alna Fadhilla S.Kom.,M.Sc] · Kelas: [Unit 05 / Informatika]</sub>
 
 </div>
 
@@ -88,7 +88,7 @@ Empat jalur kerja, satu garis finish: rilis versi 1.0.
 
 <div align="center">
 
-**Kelompok [X]** terdiri dari empat anggota yang sedang menjalankan satu misi: menyelesaikan tugas Rekayasa Perangkat Lunak sebelum deadline.
+**Kelompok [5]** terdiri dari empat anggota yang sedang menjalankan satu misi: menyelesaikan tugas Rekayasa Perangkat Lunak sebelum deadline.
 
 Kami belajar merancang, membangun, dan mengelola perangkat lunak secara terstruktur. Modal kami sederhana: kerja sama tim, koneksi internet, dan kalimat sakti "tenang, masih ada waktu."
 
