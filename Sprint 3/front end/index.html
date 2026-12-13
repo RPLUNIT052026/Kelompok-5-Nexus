@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS TIME - Elegance in Every Second</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Jost:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #fdfbf6;
+    --bg-soft: #f6efe0;
+    --surface: rgba(255, 255, 255, 0.92);
+    --surface-solid: #ffffff;
+    --ink: #1e1a14;
+    --mute: #6d6352;
+    --gold: #c19238;
+    --gold-bright: #e7c67e;
+    --gold-pale: #fbf3e1;
+    --gold-dark: #8b6219;
+    --line: rgba(193, 146, 56, 0.24);
+    --line-bright: rgba(193, 146, 56, 0.52);
+    --shadow: 0 20px 46px rgba(84, 58, 14, 0.08);
+    --serif: "Cormorant Garamond", serif;
+    --sans: "Plus Jakarta Sans", sans-serif;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font: 15px/1.65 var(--sans);
+    background:
+        radial-gradient(circle at 12% 8%, rgba(231, 198, 126, 0.34), transparent 38%),
+        radial-gradient(circle at 88% 14%, rgba(193, 146, 56, 0.18), transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(231, 198, 126, 0.24), transparent 52%),
+        linear-gradient(180deg, #fffefa 0%, #faf5ea 55%, #f5ecda 100%);
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.38;
+    background-image:
+        linear-gradient(to right, rgba(193, 146, 56, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(193, 146, 56, 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+}
+
+header, main, footer, .wa-float, .shade, .drawer, .modal-box, .toast {
+    position: relative;
+    z-index: 1;
+}
+
+header {
+    position: sticky;
+    top: 14px;
+    z-index: 25;
+    width: min(1240px, calc(100% - 32px));
+    margin: 14px auto 0;
+    padding: 9px 14px 9px 22px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--line-bright);
+    box-shadow: 0 14px 36px rgba(84, 58, 14, 0.09), inset 0 1px 0 #ffffff;
+    animation: turunHeader 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 700 25px/1 var(--serif);
+    letter-spacing: 3px;
+    color: var(--ink);
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0 auto;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--bg-soft);
+    border: 1px solid rgba(193, 146, 56, 0.14);
+}
+
+.nav-links button {
+    background: transparent;
+    color: var(--mute);
+    border: 0;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    box-shadow: none;
+    white-space: nowrap;
+}
+
+.nav-links button:hover,
+.nav-links button.active {
+    background: #ffffff;
+    color: var(--gold-dark);
+    box-shadow: 0 4px 12px rgba(84, 58, 14, 0.08);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-outline-pill {
+    border-radius: 999px;
+    padding: 9px 15px;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: #ffffff;
+    color: var(--ink);
+    border: 1px solid var(--line-bright);
+    box-shadow: none;
+    white-space: nowrap;
+}
+
+.btn-outline-pill:hover:not(:disabled) {
+    background: var(--gold-pale);
+    border-color: var(--gold);
+    color: var(--gold-dark);
+}
+
+.btn-gold-pill {
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #e5c378, var(--gold), #a67822);
+    color: #ffffff;
+    white-space: nowrap;
+    box-shadow: 0 8px 20px rgba(193, 146, 56, 0.25);
+}
+
+button {
+    cursor: pointer;
+    border: 0;
+    border-radius: 13px;
+    padding: 11px 18px;
+    background: linear-gradient(135deg, #e5c378, var(--gold), #a67822);
+    color: #ffffff;
+    font: 700 13.5px/1.2 var(--sans);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, filter 0.24s ease, background 0.24s ease, border-color 0.24s ease;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(193, 146, 56, 0.28);
+    filter: brightness(1.03);
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.97);
+    box-shadow: none;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background: #dfd8ca;
+    color: #827866;
+}
+
+main {
+    width: min(1240px, 100%);
+    margin: 0 auto;
+    padding: 24px clamp(16px, 3vw, 24px) 76px;
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+    align-items: center;
+    gap: 36px;
+    min-height: 495px;
+    padding: clamp(36px, 5vw, 64px);
+    margin: 6px 0 0;
+    border-radius: 34px;
+    background:
+        radial-gradient(circle at 82% 45%, rgba(231, 198, 126, 0.46), transparent 46%),
+        radial-gradient(circle at 18% 85%, rgba(231, 198, 126, 0.28), transparent 44%),
+        linear-gradient(132deg, #ffffff 0%, #fcf7ec 52%, #f3e4c3 100%);
+    border: 1.5px solid var(--line-bright);
+    box-shadow:
+        0 28px 68px rgba(84, 58, 14, 0.11),
+        inset 0 2px 0 #ffffff,
+        inset 0 0 48px rgba(231, 198, 126, 0.18);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: -65%;
+    width: 42%;
+    height: 180%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+    transform: rotate(22deg);
+    pointer-events: none;
+    z-index: 1;
+    animation: bannerShimmer 7.5s ease-in-out infinite;
+}
+
+.hero-l {
+    position: relative;
+    z-index: 3;
+}
+
+.hero-l .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+    color: var(--gold-dark);
+    letter-spacing: 2.5px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 15px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--line-bright);
+}
+
+.hero-l h1 {
+    margin: 0 0 14px;
+    font: 700 clamp(44px, 5.5vw, 70px)/0.98 var(--serif);
+    color: var(--ink);
+}
+
+.hero-l h1 em {
+    font-style: italic;
+    font-weight: 600;
+    background: linear-gradient(135deg, #c9993c, #8c6218);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-l .d {
+    margin: 0;
+    max-width: 500px;
+    color: var(--mute);
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.hero-l .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.hero-l .cta-btn {
+    padding: 13px 26px;
+    border-radius: 999px;
+}
+
+.hero-l .ghost-btn {
+    padding: 13px 22px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--ink);
+    border: 1px solid var(--line-bright);
+    box-shadow: 0 6px 16px rgba(84, 58, 14, 0.06);
+}
+
+.watch-stage {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+}
+
+.watch-aura-inner {
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle, #ffffff 0%, #fbf3e1 72%, #f1dfb6 100%);
+    border: 8px solid var(--gold-bright);
+    box-shadow: 0 24px 50px rgba(140, 98, 25, 0.18);
+    font: 700 28px/1.1 var(--serif);
+    color: var(--gold-dark);
+    text-align: center;
+    padding: 20px;
+}
+
+.section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 34px 0 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.section-head h2 {
+    margin: 0;
+    font: 700 clamp(34px, 3.3vw, 44px)/1.05 var(--serif);
+    color: var(--ink);
+}
+
+.bar {
+    display: grid;
+    grid-template-columns: minmax(210px, 2fr) repeat(2, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 16px 0 18px;
+    padding: 14px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+input, textarea, select {
+    width: 100%;
+    min-height: 45px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: #fcfaf4;
+    color: var(--ink);
+    font: 13.5px/1.4 var(--sans);
+    accent-color: var(--gold);
+}
+
+input:focus, select:focus, textarea:focus, button:focus-visible {
+    outline: 2px solid rgba(193, 146, 56, 0.28);
+    outline-offset: 2px;
+    border-color: var(--gold);
+    background: #ffffff;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, #ffffff 0%, #fffdf9 100%);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 14px 32px rgba(84, 58, 14, 0.06);
+}
+
+.card .pic {
+    height: 185px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f8f1e2 68%, #ead6ab 100%);
+    border-bottom: 1px solid var(--line);
+}
+
+.watch {
+    width: 124px;
+    height: 124px;
+    border-radius: 50%;
+    background: #fffdf8;
+    border: 9px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: 700 22px var(--serif);
+    color: var(--gold-dark);
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 18px 20px 20px;
+}
+
+.cat {
+    color: var(--gold-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.info h3 {
+    margin: 6px 0;
+    font: 700 24px/1.15 var(--serif);
+}
+
+.info p {
+    margin: 0 0 12px;
+    color: var(--mute);
+    font-size: 13px;
+}
+
+.price {
+    margin-top: auto;
+    padding-bottom: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold-dark);
+}
+
+/* Overlay, Drawer & Modal Register Akun Pembeli */
+.shade {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 26, 20, 0.45);
+    backdrop-filter: blur(4px);
+    z-index: 35;
+}
+
+.shade.open {
+    display: block;
+}
+
+.modal-box {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 40;
+    width: min(460px, calc(100% - 28px));
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    border-radius: 26px;
+    background: linear-gradient(170deg, #ffffff, #faf5e8);
+    border: 1.5px solid var(--line-bright);
+    box-shadow: 0 28px 64px rgba(84, 58, 14, 0.22);
+}
+
+.modal-box.open {
+    display: block;
+    animation: munculNaik 0.25s ease both;
+}
+
+.modal-box h2 {
+    margin: 0 0 6px;
+    font: 700 32px/1.1 var(--serif);
+    color: var(--gold-dark);
+}
+
+.modal-sub {
+    margin: 0 0 16px;
+    font-size: 13px;
+    color: var(--mute);
+}
+
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 4px;
+    border-radius: 14px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    margin-bottom: 16px;
+}
+
+.auth-tabs button {
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    background: transparent;
+    color: var(--mute);
+    box-shadow: none;
+}
+
+.auth-tabs button.active {
+    background: #ffffff;
+    color: var(--gold-dark);
+    box-shadow: 0 4px 12px rgba(84, 58, 14, 0.08);
+}
+
+label {
+    display: block;
+    margin: 11px 0 5px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--mute);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.modal-actions .btn-cancel {
+    background: #ffffff;
+    color: var(--mute);
+    border: 1px solid var(--line);
+    box-shadow: none;
+}
+
+.profile-card {
+    padding: 16px;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 1px solid var(--line-bright);
+    margin-bottom: 14px;
+}
+
+.profile-card b {
+    display: block;
+    font-size: 16px;
+    color: var(--ink);
+}
+
+.profile-card span {
+    display: block;
+    font-size: 12.5px;
+    color: var(--mute);
+    margin-top: 2px;
+}
+
+.drawer {
+    position: fixed;
+    z-index: 36;
+    top: 0;
+    right: -460px;
+    width: min(440px, 100%);
+    height: 100%;
+    overflow: auto;
+    background: linear-gradient(170deg, #ffffff, #faf5e8);
+    border-left: 1px solid var(--line-bright);
+    padding: 26px;
+    box-shadow: -20px 0 50px rgba(84, 58, 14, 0.16);
+    transition: right 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.drawer.open {
+    right: 0;
+}
+
+.drawer h2 {
+    margin: 0 0 12px;
+    font: 700 32px/1.1 var(--serif);
+    color: var(--gold-dark);
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+    padding: 12px 0;
+}
+
+.total {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 16px 0;
+    color: var(--gold-dark);
+}
+
+.toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ffffff;
+    color: var(--ink);
+    border: 1px solid var(--gold);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    box-shadow: 0 14px 30px rgba(84, 58, 14, 0.18);
+    display: none;
+    z-index: 45;
+}
+
+.toast.show {
+    display: block;
+    animation: toastMuncul 0.25s ease both;
+}
+
+footer {
+    text-align: center;
+    padding: 36px 24px 56px;
+    background: linear-gradient(120deg, #faf5ea 0%, #ffffff 55%, #f4e5c4 100%);
+    color: var(--mute);
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+}
+
+@keyframes turunHeader {
+    from { opacity: 0; transform: translateY(-14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes munculNaik {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bannerShimmer {
+    0% { left: -65%; }
+    55%, 100% { left: 135%; }
+}
+
+@keyframes toastMuncul {
+    from { opacity: 0; transform: translate(-50%, 10px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bar { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+    header { flex-wrap: wrap; border-radius: 24px; }
+    .nav-links { order: 3; width: 100%; justify-content: center; }
+    .grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">NEXUS<span>.</span></div>
+    <nav class="nav-links" aria-label="Navigasi utama">
+        <button type="button" class="active" onclick="scrollToSection('koleksi')">Koleksi</button>
+        <button type="button" onclick="openAccountModal('register')">Daftar Akun</button>
+    </nav>
+    <div class="header-actions">
+        <button type="button" class="btn-outline-pill" id="accountHeaderBtn" onclick="openAccountModal()">Daftar / Masuk</button>
+        <button type="button" class="btn-gold-pill" onclick="toggleCart(true)">Keranjang (<span id="cartCount">0</span>)</button>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-l">
+            <div class="tag">ELEGANCE IN EVERY SECOND</div>
+            <h1>Waktu Presisi,<br>Gaya <em>Abadi</em></h1>
+            <p class="d">Koleksi jam tangan pilihan dengan desain klasik dan modern. Daftar akun pembeli secara instan tanpa ribet untuk menyimpan data pengiriman otomatis saat checkout.</p>
+            <div class="row">
+                <button type="button" class="cta-btn" onclick="openAccountModal('register')">Daftar Akun Pembeli</button>
+                <button type="button" class="ghost-btn" onclick="scrollToSection('koleksi')">Lihat Koleksi</button>
+            </div>
+        </div>
+        <div class="watch-stage">
+            <div class="watch-aura-inner">NEXUS<br>TIME</div>
+        </div>
+    </section>
+
+    <div class="section-head" id="koleksi">
+        <div>
+            <h2>Koleksi Jam Tangan</h2>
+        </div>
+    </div>
+
+    <div class="bar">
+        <input type="search" id="searchInput" placeholder="Cari model jam tangan..." oninput="renderProducts()">
+        <select id="categoryFilter" onchange="renderProducts()">
+            <option value="all">Semua Kategori</option>
+            <option value="Classic">Classic</option>
+            <option value="Sport">Sport</option>
+            <option value="Chronograph">Chronograph</option>
+        </select>
+        <select id="sortFilter" onchange="renderProducts()">
+            <option value="default">Urutan Standar</option>
+            <option value="low">Harga Terendah</option>
+            <option value="high">Harga Tertinggi</option>
+        </select>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+</main>
+
+<footer>
+    © 2026 NEXUS TIME — Elegance in Every Second. Data akun disimpan lokal di browser pembeli.
+</footer>
+
+<!-- Backdrop -->
+<div class="shade" id="shade" onclick="closeAllOverlays()"></div>
+
+<!-- Modal Daftar & Masuk Akun Pembeli (Tanpa Database) -->
+<div class="modal-box" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+    <h2 id="accountModalTitle">Akun Pembeli</h2>
+    <p class="modal-sub" id="accountModalSub">Daftar akun baru atau masuk menggunakan data yang tersimpan di browser ini.</p>
+
+    <div id="authForms">
+        <div class="auth-tabs">
+            <button type="button" id="tabRegister" class="active" onclick="switchAuthTab('register')">Daftar Akun</button>
+            <button type="button" id="tabLogin" onclick="switchAuthTab('login')">Masuk</button>
+        </div>
+
+        <!-- Form Register Pembeli -->
+        <form id="registerForm" onsubmit="handleRegister(event)">
+            <label for="regName">Nama Lengkap *</label>
+            <input type="text" id="regName" required placeholder="Contoh: Rina Wijaya">
+
+            <label for="regEmail">Email Pembeli *</label>
+            <input type="email" id="regEmail" required placeholder="nama@email.com">
+
+            <label for="regPhone">Nomor WhatsApp / HP *</label>
+            <input type="tel" id="regPhone" required placeholder="0812xxxxxxxx">
+
+            <label for="regAddress">Alamat Pengiriman Utama *</label>
+            <textarea id="regAddress" rows="2" required placeholder="Jalan, nomor rumah, kecamatan, kota"></textarea>
+
+            <label for="regPassword">PIN / Kata Sandi *</label>
+            <input type="password" id="regPassword" required minlength="4" placeholder="Minimal 4 karakter">
+
+            <div class="modal-actions">
+                <button type="submit">Daftar Sekarang</button>
+                <button type="button" class="btn-cancel" onclick="closeAllOverlays()">Batal</button>
+            </div>
+        </form>
+
+        <!-- Form Login Pembeli -->
+        <form id="loginForm" style="display:none;" onsubmit="handleLogin(event)">
+            <label for="loginEmail">Email Pembeli *</label>
+            <input type="email" id="loginEmail" required placeholder="nama@email.com">
+
+            <label for="loginPassword">PIN / Kata Sandi *</label>
+            <input type="password" id="loginPassword" required placeholder="Masukkan kata sandi">
+
+            <div class="modal-actions">
+                <button type="submit">Masuk Akun</button>
+                <button type="button" class="btn-cancel" onclick="closeAllOverlays()">Batal</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Tampilan Profil Saat Sudah Terdaftar / Login -->
+    <div id="loggedInView" style="display:none;">
+        <div class="profile-card" id="profileSummary"></div>
+        <div class="modal-actions">
+            <button type="button" onclick="toggleCart(true); closeAllOverlays();">Lanjut ke Keranjang</button>
+            <button type="button" class="btn-cancel" onclick="handleLogout()">Keluar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Drawer Keranjang & Checkout -->
+<aside class="drawer" id="cartDrawer" aria-label="Keranjang belanja">
+    <h2>Keranjang Anda</h2>
+    <div id="cartItems"></div>
+    <div class="total" id="cartTotal">Total: Rp 0</div>
+
+    <label for="buyerName">Nama Penerima</label>
+    <input type="text" id="buyerName" placeholder="Nama lengkap pembeli">
+
+    <label for="buyerPhone">No. WhatsApp / HP</label>
+    <input type="tel" id="buyerPhone" placeholder="08xxxxxxxxxx">
+
+    <label for="buyerAddress">Alamat Pengiriman</label>
+    <textarea id="buyerAddress" rows="2" placeholder="Alamat lengkap tujuan"></textarea>
+
+    <div class="modal-actions">
+        <button type="button" onclick="checkoutOrder()">Buat Pesanan</button>
+        <button type="button" class="btn-cancel" onclick="toggleCart(false)">Tutup</button>
+    </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_USERS_KEY = "nexus_buyers_list_v1";
+const STORAGE_SESSION_KEY = "nexus_active_buyer_v1";
+const STORAGE_CART_KEY = "nexus_cart_v1";
+
+const PRODUCTS = [
+    { id: 1, name: "Nexus Heritage Gold", cat: "Classic", price: 2450000, desc: "Dial krem hangat dengan bezel emas klasik." },
+    { id: 2, name: "Nexus Chrono Obsidian", cat: "Chronograph", price: 3200000, desc: "Sub-dial presisi dengan tampilan tegas dan elegan." },
+    { id: 3, name: "Nexus Voyager Steel", cat: "Sport", price: 2850000, desc: "Tangguh untuk aktivitas harian maupun perjalanan." },
+    { id: 4, name: "Nexus Solitaire Ivory", cat: "Classic", price: 2150000, desc: "Minimalis berkelas dengan aksen keemasan lembut." },
+    { id: 5, name: "Nexus Apex Tachymeter", cat: "Chronograph", price: 3650000, desc: "Skala takimeter tajam dengan proporsi seimbang." },
+    { id: 6, name: "Nexus Horizon Active", cat: "Sport", price: 1950000, desc: "Ringan, nyaman di pergelangan, dan modern." }
+];
+
+let cart = JSON.parse(localStorage.getItem(STORAGE_CART_KEY) || "[]");
+
+function formatRupiah(num) {
+    return "Rp " + Number(num).toLocaleString("id-ID");
+}
+
+function showToast(msg) {
+    const toast = document.getElementById("toast");
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+function scrollToSection(id) {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+}
+
+function getUsers() {
+    return JSON.parse(localStorage.getItem(STORAGE_USERS_KEY) || "[]");
+}
+
+function saveUsers(users) {
+    localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+}
+
+function getActiveUser() {
+    return JSON.parse(localStorage.getItem(STORAGE_SESSION_KEY) || "null");
+}
+
+function setActiveUser(user) {
+    if (user) {
+        localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(user));
+    } else {
+        localStorage.removeItem(STORAGE_SESSION_KEY);
+    }
+    syncAccountUI();
+}
+
+function syncAccountUI() {
+    const user = getActiveUser();
+    const headerBtn = document.getElementById("accountHeaderBtn");
+    const authForms = document.getElementById("authForms");
+    const loggedInView = document.getElementById("loggedInView");
+    const profileSummary = document.getElementById("profileSummary");
+
+    if (user) {
+        headerBtn.textContent = "Akun: " + user.name.split(" ")[0];
+        authForms.style.display = "none";
+        loggedInView.style.display = "block";
+        profileSummary.innerHTML = `
+            <b>${escapeHTML(user.name)}</b>
+            <span>Email: ${escapeHTML(user.email)}</span>
+            <span>WA/HP: ${escapeHTML(user.phone)}</span>
+            <span>Alamat: ${escapeHTML(user.address)}</span>
+        `;
+        document.getElementById("buyerName").value = user.name || "";
+        document.getElementById("buyerPhone").value = user.phone || "";
+        document.getElementById("buyerAddress").value = user.address || "";
+    } else {
+        headerBtn.textContent = "Daftar / Masuk";
+        authForms.style.display = "block";
+        loggedInView.style.display = "none";
+    }
+}
+
+function escapeHTML(str) {
+    return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+function openAccountModal(defaultTab = "register") {
+    syncAccountUI();
+    if (!getActiveUser()) {
+        switchAuthTab(defaultTab);
+    }
+    document.getElementById("shade").classList.add("open");
+    document.getElementById("accountModal").classList.add("open");
+}
+
+function switchAuthTab(tab) {
+    const isReg = tab === "register";
+    document.getElementById("tabRegister").classList.toggle("active", isReg);
+    document.getElementById("tabLogin").classList.toggle("active", !isReg);
+    document.getElementById("registerForm").style.display = isReg ? "block" : "none";
+    document.getElementById("loginForm").style.display = isReg ? "none" : "block";
+}
+
+function handleRegister(e) {
+    e.preventDefault();
+    const name = document.getElementById("regName").value.trim();
+    const email = document.getElementById("regEmail").value.trim().toLowerCase();
+    const phone = document.getElementById("regPhone").value.trim();
+    const address = document.getElementById("regAddress").value.trim();
+    const password = document.getElementById("regPassword").value;
+
+    const users = getUsers();
+    const exists = users.some(u => u.email === email);
+    if (exists) {
+        showToast("Email sudah terdaftar di browser ini, silakan Masuk.");
+        switchAuthTab("login");
+        document.getElementById("loginEmail").value = email;
+        return;
+    }
+
+    const newUser = { name, email, phone, address, password };
+    users.push(newUser);
+    saveUsers(users);
+    setActiveUser(newUser);
+
+    e.target.reset();
+    closeAllOverlays();
+    showToast("Akun pembeli berhasil dibuat!");
+}
+
+function handleLogin(e) {
+    e.preventDefault();
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const password = document.getElementById("loginPassword").value;
+
+    const users = getUsers();
+    const found = users.find(u => u.email === email && u.password === password);
+    if (!found) {
+        showToast("Email atau kata sandi tidak cocok.");
+        return;
+    }
+
+    setActiveUser(found);
+    e.target.reset();
+    closeAllOverlays();
+    showToast("Selamat datang kembali, " + found.name + "!");
+}
+
+function handleLogout() {
+    setActiveUser(null);
+    showToast("Anda telah keluar dari akun pembeli.");
+}
+
+function toggleCart(open) {
+    document.getElementById("shade").classList.toggle("open", open);
+    document.getElementById("cartDrawer").classList.toggle("open", open);
+    if (open) {
+        document.getElementById("accountModal").classList.remove("open");
+        renderCart();
+    }
+}
+
+function closeAllOverlays() {
+    document.getElementById("shade").classList.remove("open");
+    document.getElementById("accountModal").classList.remove("open");
+    document.getElementById("cartDrawer").classList.remove("open");
+}
+
+function addToCart(productId) {
+    const item = PRODUCTS.find(p => p.id === productId);
+    if (!item) return;
+
+    const existing = cart.find(c => c.id === productId);
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
+    }
+    localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart));
+    updateCartCount();
+    showToast(item.name + " ditambahkan ke keranjang.");
+}
+
+function removeFromCart(productId) {
+    cart = cart.filter(c => c.id !== productId);
+    localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart));
+    updateCartCount();
+    renderCart();
+}
+
+function updateCartCount() {
+    const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+    document.getElementById("cartCount").textContent = totalQty;
+}
+
+function renderCart() {
+    const box = document.getElementById("cartItems");
+    const totalEl = document.getElementById("cartTotal");
+
+    if (!cart.length) {
+        box.innerHTML = "<p style='color:var(--mute);font-size:13.5px;'>Keranjang masih kosong.</p>";
+        totalEl.textContent = "Total: Rp 0";
+        return;
+    }
+
+    box.innerHTML = cart.map(item => `
+        <div class="cart-item">
+            <div>
+                <b>${escapeHTML(item.name)}</b><br>
+                <small style="color:var(--mute)">${item.qty} × ${formatRupiah(item.price)}</small>
+            </div>
+            <button type="button" onclick="removeFromCart(${item.id})">Hapus</button>
+        </div>
+    `).join("");
+
+    const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    totalEl.textContent = "Total: " + formatRupiah(total);
+}
+
+function checkoutOrder() {
+    if (!cart.length) {
+        showToast("Keranjang masih kosong.");
+        return;
+    }
+    const name = document.getElementById("buyerName").value.trim();
+    const phone = document.getElementById("buyerPhone").value.trim();
+    const address = document.getElementById("buyerAddress").value.trim();
+
+    if (!name || !phone || !address) {
+        showToast("Lengkapi data penerima atau daftar akun pembeli dulu.");
+        return;
+    }
+
+    cart = [];
+    localStorage.setItem(STORAGE_CART_KEY, "[]");
+    updateCartCount();
+    renderCart();
+    closeAllOverlays();
+    showToast("Pesanan atas nama " + name + " berhasil dicatat!");
+}
+
+function renderProducts() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    const cat = document.getElementById("categoryFilter").value;
+    const sort = document.getElementById("sortFilter").value;
+
+    let list = PRODUCTS.filter(p => {
+        const matchCat = cat === "all" || p.cat === cat;
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        return matchCat && matchQ;
+    });
+
+    if (sort === "low") list.sort((a, b) => a.price - b.price);
+    if (sort === "high") list.sort((a, b) => b.price - a.price);
+
+    document.getElementById("productGrid").innerHTML = list.map(p => `
+        <article class="card">
+            <div class="pic"><div class="watch">${escapeHTML(p.name.split(" ")[1] || "TIME")}</div></div>
+            <div class="info">
+                <span class="cat">${escapeHTML(p.cat)}</span>
+                <h3>${escapeHTML(p.name)}</h3>
+                <p>${escapeHTML(p.desc)}</p>
+                <div class="price">${formatRupiah(p.price)}</div>
+                <button type="button" onclick="addToCart(${p.id})">Tambah ke Keranjang</button>
+            </div>
+        </article>
+    `).join("");
+}
+
+syncAccountUI();
+updateCartCount();
+renderProducts();
+</script>
+</body>
+</html>
